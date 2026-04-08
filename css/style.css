@@ -97,13 +97,16 @@ p { line-height: 1.7; }
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--pad);
-  height: var(--u2);   /* 48px */
+  height: var(--u2);   /* 48px — fixed, never changes */
+  min-height: var(--u2);
+  max-height: var(--u2);
   background: rgba(6,11,22,0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(70,125,195,0.18);
   box-shadow: 0 1px 0 rgba(70,125,195,0.08), 0 4px 24px rgba(4,8,18,0.6);
   gap: var(--u);
+  overflow: visible;
 }
 .nav-wordmark {
   font-family: var(--f-disp);
@@ -781,26 +784,48 @@ p { line-height: 1.7; }
 /* ── RESPONSIVE ─────────────────────────────────────────── */
 @media (max-width: 640px) {
 
-  /* Nav — hamburger + dropdown */
+  /* Nav — hamburger + overlay dropdown */
   .nav-toggle { display: flex; }
-  .site-nav { flex-wrap: wrap; gap: 0; }
+  .site-nav { gap: 8px; }
   .nav-links {
     display: none;
     flex-direction: column;
-    width: 100%;
-    order: 3;
-    padding: 0;
-    border-top: 1px solid var(--divider);
-    background: rgba(6,11,22,0.96);
+    position: absolute;
+    top: var(--u2);   /* sits directly below the 48px nav bar */
+    left: 0;
+    right: 0;
+    z-index: 99;
+    padding: var(--u) 0;
+    /* inverted blueprint: light ground, dark grid */
+    background-color: #D8DDE6;
+    background-image:
+      radial-gradient(circle, rgba(40,70,120,0.28) 1px, transparent 1px),
+      linear-gradient(rgba(40,70,120,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(40,70,120,0.12) 1px, transparent 1px);
+    background-size:
+      24px 24px,
+      120px 120px,
+      120px 120px;
+    border-bottom: 2px solid rgba(40,70,120,0.25);
+    box-shadow: 0 8px 32px rgba(4,8,18,0.35);
   }
   .nav-links.open { display: flex; }
-  .nav-links li { border-bottom: 1px solid var(--divider); }
-  .nav-links li:last-child { border-bottom: none; }
+  .nav-links li { border-bottom: none; }
   .nav-links a {
     display: block;
     padding: 14px var(--pad);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
+    color: #1A2540;
     white-space: nowrap;
+    transition: background 0.12s, color 0.12s;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: rgba(40,70,120,0.1);
+    color: #0A1428;
+  }
+  .nav-links a.active {
+    color: #8B6F00;
   }
 
   /* Home */
