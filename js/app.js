@@ -264,13 +264,13 @@ function initForms() {
 
 // ── TYPEWRITER ────────────────────────────────────────────
 const TERMINAL_LINES = [
-  'Builders in space tech, climate tech, and deep tech have a public imagination deficit.',
-  'Science fiction writers need access to frontier science to make their work sharper.',
-  'The gap between them is mostly a networking problem.',
-  'This initiative builds the connective tissue.',
+  'The Artemis II crew just flew further from Earth than any human ever has.',
+  'Project Hail Mary is the biggest film of 2026.',
+  'Science fiction fuels the imagination that makes real science possible.',
   null,   // blank line
-  'Nobody is running a persistent, bidirectional community that connects SF creators with active builders — aimed at public imagination, policy, and interactive formats.',
-  "We're going to change that.",
+  'Space and climate builders have a storytelling deficit. The public can\'t imagine what they\'re building.',
+  'SF writers need access to frontier science to make their work sharper.',
+  'The gap between them is a networking problem. We\'re building the connective tissue.',
 ];
 
 let typingDone = false;
