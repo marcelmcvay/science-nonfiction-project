@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Nonfiction Project</title>
+<meta name="description" content="A research notebook and prospectus for an initiative connecting science fiction creators with science and engineering builders. Working title. Pre-formation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23080E18'/><text x='4' y='24' font-family='monospace' font-size='22' font-weight='bold' fill='%23C9A800'>N</text></svg>">
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────── -->
+<nav class="site-nav">
+  <a href="#home" class="nav-wordmark" data-nav="home">Science <span>Non</span>fiction Project</a>
+  <ul class="nav-links">
+    <li><a href="#home"        data-view="home"        data-nav="home">Home</a></li>
+    <li><a href="#research"    data-view="research"    data-nav="research">Research</a></li>
+    <li><a href="#prospectus"  data-view="prospectus"  data-nav="prospectus">Prospectus</a></li>
+    <li><a href="#join"        data-view="join"        data-nav="join">Get Involved</a></li>
+  </ul>
+  <span class="nav-status">// working title — assembling founding cohort</span>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════
+     HOME VIEW
+     ══════════════════════════════════════════════════════ -->
+<section id="view-home" class="view">
+
+  <div class="home-hero">
+    <p class="home-version">
+      <span class="mono-label">Science Nonfiction Project</span>
+      <span>// working title — v0.2 — pre-formation — 2026-04-06</span>
+    </p>
+
+    <h1 class="home-title">Science <em>Non</em>fiction<br>Project</h1>
+
+    <div class="home-terminal" aria-live="polite" aria-label="Initiative description">
+      <div id="home-terminal-lines"></div>
+    </div>
+
+    <p class="home-comment" id="home-comment">// status: assembling founding cohort — writers, builders, bridge figures</p>
+  </div>
+
+  <nav class="home-cards">
+    <div class="home-card" data-goto="research">
+      <span class="card-number">01</span>
+      <span class="card-title">Research</span>
+      <span class="card-desc">The landscape audit. Who's doing adjacent work, what they're missing, and the white space nobody has claimed.</span>
+      <span class="card-arrow">→ explore the landscape</span>
+    </div>
+    <div class="home-card" data-goto="prospectus">
+      <span class="card-number">02</span>
+      <span class="card-title">Prospectus</span>
+      <span class="card-desc">The pitch. The problem, the initiative, the phased approach, and who we're looking for.</span>
+      <span class="card-arrow">→ read the prospectus</span>
+    </div>
+    <div class="home-card" data-goto="join">
+      <span class="card-number">03</span>
+      <span class="card-title">Get Involved</span>
+      <span class="card-desc">Four pathways: stay informed, apply to join the founding cohort, sponsor or partner, or just say hello.</span>
+      <span class="card-arrow">→ find your path</span>
+    </div>
+  </nav>
+
+  <footer class="home-footer">
+    <span class="home-footer-about">An initiative by Marcel McVay. Signal+Static is the editorial arm.</span>
+    <div class="home-footer-links">
+      <a href="https://signalstatic.net" target="_blank" rel="noopener">Signal+Static ↗</a>
+      <a href="https://marcelmcvay.com" target="_blank" rel="noopener">marcelmcvay.com ↗</a>
+    </div>
+  </footer>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     RESEARCH VIEW
+     ══════════════════════════════════════════════════════ -->
+<section id="view-research" class="view">
+
+  <div class="section-header">
+    <p class="section-eyebrow">Research // Landscape Audit</p>
+    <h2 class="section-title">Who's in the field — and what they're not doing</h2>
+    <p class="section-intro">
+      We mapped every significant organization working at the intersection of science fiction and science.
+      The audit covers accuracy consultancies, academic centers, film festivals, corporate foresight
+      studios, and long-term thinking institutions. There is white space.
+    </p>
+  </div>
+
+  <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by category"></div>
+
+  <div id="landscape-grid" class="landscape-grid" aria-live="polite"></div>
+
+  <!-- White space summary -->
+  <div class="whitespace-section">
+    <p class="section-eyebrow">White Space Summary</p>
+    <h3>Nobody is doing all four simultaneously</h3>
+    <p class="whitespace-intro">
+      After auditing 10+ organizations, the gap is clear.
+      The four things nobody combines:
+    </p>
+    <ul id="whitespace-list" class="whitespace-list" aria-label="White space criteria"></ul>
+  </div>
+
+  <hr class="divider" style="max-width: var(--max-wide); margin: 0 auto;">
+
+  <!-- References -->
+  <div id="references-section" class="references-section">
+    <p class="section-eyebrow">Key References</p>
+    <h3 style="margin-bottom: 40px;">Works worth knowing</h3>
+
+    <div class="ref-group" id="ref-books">
+      <p class="ref-group-title">Books</p>
+      <ul class="ref-list"></ul>
+    </div>
+
+    <div class="ref-group" id="ref-anthologies">
+      <p class="ref-group-title">Anthologies // format models</p>
+      <ul class="ref-list"></ul>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <span class="footer-meta">Science Nonfiction Project // Research — last updated 2026-04-02</span>
+    <div class="footer-links">
+      <a href="https://signalstatic.net" target="_blank" rel="noopener">Signal+Static</a>
+      <a href="https://marcelmcvay.com" target="_blank" rel="noopener">marcelmcvay.com</a>
+    </div>
+  </footer>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PROSPECTUS VIEW
+     ══════════════════════════════════════════════════════ -->
+<section id="view-prospectus" class="view">
+
+  <div class="section-header">
+    <p class="section-eyebrow">Prospectus // v0.2</p>
+    <h2 class="section-title">The Initiative</h2>
+    <p class="section-intro">
+      A working prospectus for the Science Nonfiction Project. Working title, pre-formation.
+      This is a document in progress, made public intentionally.
+    </p>
+    <p class="section-intro" style="margin-top: 10px; font-size: 0.8rem; font-family: var(--f-mono); color: var(--mid); opacity: 0.65;">
+      // last updated 2026-04-06 — pre-formation stage
+    </p>
+  </div>
+
+  <div class="prospectus-body">
+
+    <div class="prosp-section">
+      <h3>The Moment</h3>
+      <p>
+        As Artemis II carries a crew to the Moon for the first time in fifty years, and further out
+        than humanity has ever been, something else is happening closer to home. The space and climate
+        technology sectors are building extraordinary things, and the public can't imagine them. These
+        industries have a storytelling deficit. The work is real, the ambition is vast, and the
+        narrative infrastructure doesn't exist.
+      </p>
+      <p>
+        Science fiction writers, meanwhile, need access to frontier science to make their work
+        sharper, more grounded, more surprising. The best near-future fiction requires knowing
+        what's actually possible. Most writers don't have a path into that world.
+      </p>
+      <p>
+        The gap between them is mostly a networking problem. There's no persistent, bidirectional
+        community built for this. No one has built the connective tissue. We intend to.
+      </p>
+    </div>
+
+    <div class="prosp-section">
+      <h3>The Initiative</h3>
+      <p>
+        The Science Nonfiction Project is a persistent community connecting science fiction creators
+        with active builders. The output is aimed at public imagination, policy, and interactive
+        formats. Not Hollywood accuracy consulting. Not corporate foresight. Not academic anthologies
+        written for other academics.
+      </p>
+      <p>
+        We want to produce narrative infrastructure: stories, prototypes, experiences, and
+        conversations that move the needle on how the public understands and engages with frontier
+        science. Start with space and climate. Build toward something bigger.
+      </p>
+      <p>
+        Signal+Static serves as the editorial arm and media partner. The initiative is the applied
+        platform where writers and builders actually meet, collaborate, and make things.
+      </p>
+    </div>
+
+    <div class="prosp-section">
+      <h3>What Exists and What Doesn't</h3>
+      <p>
+        The landscape is more developed than most people realize. The NAS Science &amp; Entertainment
+        Exchange has run 4,000+ consultations since 2008. ASU's Center for Science and the
+        Imagination has produced serious collaborative anthologies. SciFutures has proven corporate
+        willingness to pay for speculative output. XPRIZE commissioned SF anthologies tied to prize
+        competitions. Imagine Science Films pairs scientists with filmmakers at an annual NYC festival.
+        The Sloan Foundation funds science-themed cinema across Sundance, SFFILM, and six major film
+        schools.
+      </p>
+      <p>
+        But none of them do all four of these simultaneously:
+      </p>
+      <ul>
+        <li>Persistent, bidirectional community, not project-based</li>
+        <li>SF creators with active builders, not just academics or Hollywood</li>
+        <li>Output aimed at public imagination and policy, not just entertainment or corporate foresight</li>
+        <li>Interactive, gaming, and experiential formats alongside writing and film</li>
+      </ul>
+      <p style="margin-top: 20px;">
+        <a href="#" class="prosp-link" data-nav="research">→ Full landscape explorer</a>
+      </p>
+    </div>
+
+    <div class="prosp-section">
+      <h3>Phased Approach</h3>
+      <div class="phases-grid">
+        <div class="phase-card">
+          <span class="phase-label">Phase 01</span>
+          <span class="phase-title">Cohort + Proof of Concept</span>
+          <ul class="phase-items">
+            <li>12–20 founding members: writers, builders, bridge figures</li>
+            <li>Virtual salon series pairing a writer with a builder, moderated and recorded</li>
+            <li>Published through Signal+Static and partner channels</li>
+            <li>The cohort names the project. Even the title is up for shaping.</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <span class="phase-label">Phase 02</span>
+          <span class="phase-title">Format Experimentation</span>
+          <ul class="phase-items">
+            <li>Design fiction hackathons where writers and engineers co-create speculative prototypes</li>
+            <li>Writers' rooms where SF authors workshop premises with real scientists</li>
+            <li>Game jams around climate or space scenarios</li>
+            <li>Low-cost, high-signal experiments testing which formats generate the most energy</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <span class="phase-label">Phase 03</span>
+          <span class="phase-title">The Event</span>
+          <ul class="phase-items">
+            <li>A culturotechnological festival, not a traditional conference</li>
+            <li>Tracks: interactive and gaming spaces, film/TV, builder demos, talks, hackathons, investor track</li>
+            <li>Reference models: Sundance New Frontier + Long Now seminars + game jam</li>
+            <li>Requires proven formats, cohort momentum, and a body of output</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="prosp-section">
+      <h3>Who We're Looking For</h3>
+      <p>The founding cohort has four archetypes:</p>
+      <ul>
+        <li><strong style="color: var(--fg);">Writers:</strong> Near-future SF authors with an appetite for real science. Speculative fiction, cli-fi, hard SF, design fiction. People who want their work to be sharper because they understand what's actually being built.</li>
+        <li><strong style="color: var(--fg);">Builders:</strong> Engineers, founders, scientists working in space tech, climate tech, deep tech, biotech. People who know they have a narrative problem and want help solving it.</li>
+        <li><strong style="color: var(--fg);">Bridge figures:</strong> People who live in both worlds. Scientists who write. Engineers who make games. Science communicators, speculative designers, interaction designers with an SF practice.</li>
+        <li><strong style="color: var(--fg);">Institutional allies:</strong> Universities, foundations, labs, publishers who want to support and amplify the work without owning it.</li>
+      </ul>
+    </div>
+
+    <div class="prosp-section">
+      <h3>The Ask</h3>
+      <p>
+        At this stage, the ask is simple: join the conversation. The founding cohort will be small
+        and carefully assembled. If this resonates, if you're a writer who wants to go deeper,
+        a builder who knows you have a storytelling deficit, or someone who lives in both worlds,
+        the door is open.
+      </p>
+      <p>
+        For sponsors and institutional partners: we're not raising money yet, but we're building
+        relationships now. The right partners will help shape what this becomes.
+      </p>
+      <p>
+        <a href="#" class="prosp-link" data-nav="join">→ Get involved</a>
+      </p>
+    </div>
+
+    <div class="prosp-section">
+      <h3>Origin</h3>
+      <p>
+        This idea crystallized in a small room at SXSW 2026, during an open conversation among space
+        builders, SETI researchers, orbital debris engineers, semiconductor manufacturers, science
+        communicators, a NASA employee voicing real frustration with budget cuts and policy decisions,
+        and a sci-fi novelist looking for a physicist to consult on their book. The PR problem surfaced
+        immediately. The sci-fi connection surfaced right after. A 75-year-old who remembered Sputnik
+        told the room he was deeply disappointed that we're still talking about going back to the Moon.
+      </p>
+      <p>
+        It was the most lively and motivated discussion I witnessed in Austin. The energy was
+        unmistakable: something needs to exist that doesn't yet.
+      </p>
+    </div>
+
+  </div>
+
+  <footer class="page-footer">
+    <span class="footer-meta">Science Nonfiction Project // Prospectus v0.2 — 2026-04-06</span>
+    <div class="footer-links">
+      <a href="https://signalstatic.net" target="_blank" rel="noopener">Signal+Static</a>
+      <a href="https://marcelmcvay.com" target="_blank" rel="noopener">marcelmcvay.com</a>
+    </div>
+  </footer>
+
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     GET INVOLVED VIEW
+     ══════════════════════════════════════════════════════ -->
+<section id="view-join" class="view">
+
+  <div class="section-header">
+    <p class="section-eyebrow">Get Involved</p>
+    <h2 class="section-title">Find your path in</h2>
+    <p class="section-intro">
+      Four ways to connect, depending on your level of interest and what you bring to the table.
+    </p>
+  </div>
+
+  <div class="join-tabs" role="tablist">
+    <button class="join-tab active" data-panel="informed" role="tab" aria-selected="true">
+      <span class="join-tab-label">Path 01</span>
+      <span class="join-tab-title">Stay Informed</span>
+    </button>
+    <button class="join-tab" data-panel="cohort" role="tab" aria-selected="false">
+      <span class="join-tab-label">Path 02</span>
+      <span class="join-tab-title">Join the Cohort</span>
+    </button>
+    <button class="join-tab" data-panel="sponsor" role="tab" aria-selected="false">
+      <span class="join-tab-label">Path 03</span>
+      <span class="join-tab-title">Sponsor / Partner</span>
+    </button>
+    <button class="join-tab" data-panel="hello" role="tab" aria-selected="false">
+      <span class="join-tab-label">Path 04</span>
+      <span class="join-tab-title">Say Hello</span>
+    </button>
+  </div>
+
+  <div class="join-panels">
+
+    <!-- Panel: Stay Informed -->
+    <div id="panel-informed" class="join-panel active" role="tabpanel">
+      <p>
+        The lightest commitment. Get occasional updates on the initiative as it develops —
+        new research, cohort announcements, events.
+      </p>
+      <form action="https://formspree.io/f/mnjogoew" method="POST" data-form="informed">
+        <input type="hidden" name="_subject" value="Science Nonfiction Project:Stay Informed">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="inf-name">Name</label>
+            <input class="form-input" type="text" id="inf-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="inf-email">Email</label>
+            <input class="form-input" type="email" id="inf-email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">Get updates on this project</button>
+        <div class="form-success">// received — you'll hear from us when something worth sharing happens.</div>
+      </form>
+    </div>
+
+    <!-- Panel: Join the Cohort -->
+    <div id="panel-cohort" class="join-panel" role="tabpanel">
+      <p>
+        For writers, builders, and bridge figures who want to be founding members.
+        The founding cohort will be 12–20 people, assembled carefully.
+        Tell us who you are and what draws you here.
+      </p>
+      <form action="https://formspree.io/f/mnjogoew" method="POST" data-form="cohort">
+        <input type="hidden" name="_subject" value="Science Nonfiction Project:Cohort Application">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="coh-name">Name</label>
+            <input class="form-input" type="text" id="coh-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="coh-email">Email</label>
+            <input class="form-input" type="email" id="coh-email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="coh-role">Your role</label>
+          <select class="form-select" id="coh-role" name="role" required>
+            <option value="" disabled selected>Select your archetype</option>
+            <option value="writer">Writer / SF creator</option>
+            <option value="builder">Builder (engineer, founder, scientist)</option>
+            <option value="bridge">Bridge figure (lives in both worlds)</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="coh-bio">Brief bio or link</label>
+          <input class="form-input" type="text" id="coh-bio" name="bio_or_link" placeholder="A sentence or a URL">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="coh-why">What excites you about this?</label>
+          <textarea class="form-textarea" id="coh-why" name="why" placeholder="A few sentences is fine." required></textarea>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="coh-how">How did you hear about this?</label>
+          <input class="form-input" type="text" id="coh-how" name="source" placeholder="SXSW, Signal+Static, referral...">
+        </div>
+        <button type="submit" class="form-submit">Apply to join the founding cohort</button>
+        <div class="form-success">// application received — we'll be in touch as the cohort takes shape.</div>
+      </form>
+    </div>
+
+    <!-- Panel: Sponsor / Partner -->
+    <div id="panel-sponsor" class="join-panel" role="tabpanel">
+      <p>
+        For organizations, companies, foundations, and institutions interested in supporting
+        the initiative. We're building relationships before we're raising money.
+        The right partners will help shape what this becomes.
+      </p>
+      <form action="https://formspree.io/f/mnjogoew" method="POST" data-form="sponsor">
+        <input type="hidden" name="_subject" value="Science Nonfiction Project:Sponsor / Partner Inquiry">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="sp-name">Name</label>
+            <input class="form-input" type="text" id="sp-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="sp-email">Email</label>
+            <input class="form-input" type="email" id="sp-email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="sp-org">Organization</label>
+            <input class="form-input" type="text" id="sp-org" name="organization" placeholder="Company, foundation, lab..." required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="sp-role">Your role</label>
+            <input class="form-input" type="text" id="sp-role" name="role" placeholder="Title or function">
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="sp-type">Type of interest</label>
+          <select class="form-select" id="sp-type" name="interest_type">
+            <option value="" disabled selected>Select one</option>
+            <option value="funding">Funding / grant</option>
+            <option value="partnership">Programmatic partnership</option>
+            <option value="venue">Venue or hosting</option>
+            <option value="media">Media or distribution</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="sp-msg">Brief message</label>
+          <textarea class="form-textarea" id="sp-msg" name="message" placeholder="What's on your mind?"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Start a conversation</button>
+        <div class="form-success">// received — looking forward to the conversation.</div>
+      </form>
+    </div>
+
+    <!-- Panel: Say Hello -->
+    <div id="panel-hello" class="join-panel" role="tabpanel">
+      <p>
+        No agenda required. If something here resonates and you want to make contact, this is the door.
+      </p>
+      <form action="https://formspree.io/f/mnjogoew" method="POST" data-form="hello">
+        <input type="hidden" name="_subject" value="Science Nonfiction Project:Hello">
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="hi-name">Name</label>
+            <input class="form-input" type="text" id="hi-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="hi-email">Email</label>
+            <input class="form-input" type="email" id="hi-email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="hi-msg">Message</label>
+          <textarea class="form-textarea" id="hi-msg" name="message" placeholder="Whatever's on your mind." style="min-height: 140px;"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send a note</button>
+        <div class="form-success">// received — thanks for reaching out.</div>
+      </form>
+    </div>
+
+  </div>
+
+  <footer class="page-footer">
+    <span class="footer-meta">Science Nonfiction Project — an initiative by Marcel McVay</span>
+    <div class="footer-links">
+      <a href="https://signalstatic.net" target="_blank" rel="noopener">Signal+Static</a>
+      <a href="https://marcelmcvay.com" target="_blank" rel="noopener">marcelmcvay.com</a>
+    </div>
+  </footer>
+
+</section>
+
+<script src="js/app.js"></script>
+</body>
+</html>

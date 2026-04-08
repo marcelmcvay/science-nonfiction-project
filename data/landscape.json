@@ -1,0 +1,179 @@
+{
+  "categories": [
+    {
+      "id": "accuracy-consultancies",
+      "label": "Accuracy Consultancies",
+      "orgs": [
+        {
+          "name": "Science & Entertainment Exchange",
+          "parent": "National Academy of Sciences",
+          "founded": 2008,
+          "description": "4,000+ consultations, 350+ events, primarily LA/NYC. Hollywood calls, scientist answers. Invitation-only salons, Science Speed Dating format.",
+          "merit": "Proved that scientists will show up for storytellers — 4,000 times over. Built the trust infrastructure between two worlds that had no common language.",
+          "gap": "The call only goes one way. Builders aren't in the room, and the output stays in Hollywood, not policy or public imagination.",
+          "url": "https://scienceandentertainmentexchange.org"
+        },
+        {
+          "name": "NASA Goddard + Tor Books",
+          "parent": "Space Act Agreement",
+          "description": "Connected subject-matter experts with Tor authors for NASA-inspired fiction. Goddard Reads virtual event series.",
+          "merit": "A space agency put its institutional credibility behind narrative. That's a proof point for what serious organizations are willing to do when the framing is right.",
+          "gap": "Project-based, not community-building. When the anthology ships, the connection ends."
+        }
+      ]
+    },
+    {
+      "id": "academic-centers",
+      "label": "Academic Centers",
+      "orgs": [
+        {
+          "name": "ASU Center for Science and the Imagination",
+          "shortname": "ASU CSI",
+          "star": true,
+          "note": "closest analog",
+          "description": "Applied Sci-Fi Project (Sloan-funded). Anthologies including Climate Imagination (MIT Press 2025). Monthly Imagination Network virtual gatherings. Space Economy Camp for Writers with NASA.",
+          "merit": "The most serious attempt yet to make SF a legitimate tool for scientists. Ed Finn built an institution that produces real output — MIT Press anthologies, funded programs, open gatherings — and got NASA to run a writers' camp.",
+          "gap": "It's still an academic center. The builders aren't founding members — they're occasional guests. No gaming, no persistent two-way community.",
+          "url": "https://csi.asu.edu"
+        },
+        {
+          "name": "Arthur C. Clarke Center for Human Imagination",
+          "parent": "UC San Diego",
+          "description": "Hosts Clarion Writers' Workshop, Speculative Futures Collective, San Diego 2049 policy speculation certificate. Research focus on neuroscience of imagination.",
+          "merit": "Clarion is the training ground for a generation of SF writers. Grounding speculative fiction in the neuroscience of imagination is exactly the kind of serious framing the field needs.",
+          "gap": "Research-first. The writers are trained, but there's no pipeline connecting them to builders. And it rarely leaves San Diego.",
+          "url": "https://imagination.ucsd.edu"
+        }
+      ]
+    },
+    {
+      "id": "film-festivals",
+      "label": "Film + Festivals",
+      "orgs": [
+        {
+          "name": "Imagine Science Films",
+          "founded": 2008,
+          "description": "Annual festival, NYC. Symbiosis format: pairs scientists with filmmakers to co-create a film in one week. Labocine: decade of science cinema, streamable.",
+          "merit": "Symbiosis is the right model — a scientist and a creator, one week, one thing made. That format proves fast collaboration between domains works. Labocine is a real archive.",
+          "gap": "Film-only. The makers are directors and cinematographers, not engineers or technologists. The medium is the constraint.",
+          "url": "https://imaginesciencefilms.org"
+        },
+        {
+          "name": "Alfred P. Sloan Foundation Film Program",
+          "star": true,
+          "note": "potential funder",
+          "description": "500+ film projects, ~$80M annual grants. Partners: Sundance, SFFILM ($35K fellowships), Film Independent, six film schools. Also funds theater and books.",
+          "merit": "Eighty million dollars a year says a major foundation is fully committed to science narrative as a public good. Hidden Figures. American Prometheus. This is what institutional backing for science storytelling looks like.",
+          "gap": "A funder, not a peer. Not currently seeking new festival partners — and the scope is entertainment, not builder-facing or policy-oriented.",
+          "url": "https://sloan.org/programs/public-understanding/film"
+        }
+      ]
+    },
+    {
+      "id": "corporate-foresight",
+      "label": "Corporate Foresight",
+      "orgs": [
+        {
+          "name": "SciFutures",
+          "description": "SF prototyping consultancy. Clients include Visa, Ford, Nike, NATO, PepsiCo. 100+ published SF writers on roster. Helping companies visualize climate change scenarios.",
+          "merit": "Proved the market exists. Visa, Ford, NATO — serious organizations paying professional SF writers to prototype futures for them. The methodology works, and the writers are real.",
+          "gap": "Proprietary and corporate-facing. The output serves the client, not the public. None of it points at policy or collective imagination.",
+          "url": "https://scifutures.com"
+        }
+      ]
+    },
+    {
+      "id": "long-term-thinking",
+      "label": "Long-term Thinking",
+      "orgs": [
+        {
+          "name": "Long Now Foundation",
+          "founded": 1996,
+          "description": "Monthly Seminars About Long-term Thinking (SALT), 327+ episodes. Past speakers: Kim Stanley Robinson, Neal Stephenson, Bruce Sterling, Andy Weir. Events at The Interval, Fort Mason, SF.",
+          "merit": "Built an institution around long-term thinking that outlasted thirty years of trend cycles. KSR, Stephenson, Sterling — the right writers keep showing up. The Interval is what a serious salon looks like.",
+          "gap": "A lecture series, not a collaboration platform. Writers and builders sit in the same room but aren't building anything together.",
+          "url": "https://longnow.org"
+        },
+        {
+          "name": "XPRIZE Science Fiction Advisory Council",
+          "description": "Members included Atwood, Doctorow, Weir, Ken Liu, Charles Yu. Produced anthologies: Seat 14C, Current Futures, Avatars Inc.",
+          "merit": "Atwood. Doctorow. Weir. Proved that A-list SF writers will attach their names — and their work — to builder-adjacent initiatives when the ask is serious enough.",
+          "gap": "Campaign-specific, dissolved when the prize ends. The relationships don't persist. No community survives the anthology."
+        }
+      ]
+    },
+    {
+      "id": "space-specific",
+      "label": "Space-Specific",
+      "orgs": [
+        {
+          "name": "NSS ISDC 'Science Fiction to Fact' Track",
+          "description": "Conference panels on SF's role in space advocacy at the National Space Society's annual conference.",
+          "merit": "The space advocacy community wants this conversation badly enough to give it a recurring track. The demand is real — the space just hasn't been built yet.",
+          "gap": "A conference track, not an organization. It resets every year."
+        }
+      ]
+    }
+  ],
+  "whitespace": [
+    "Persistent, bidirectional community — not project-based or campaign-specific",
+    "SF creators connected with active builders — not just academics or Hollywood",
+    "Output aimed at public imagination and policy — not just anthologies or corporate foresight",
+    "Interactive, gaming, and experiential formats — alongside writing and film"
+  ],
+  "references": {
+    "books": [
+      {
+        "title": "The Ministry for the Future",
+        "author": "Kim Stanley Robinson",
+        "year": 2020,
+        "note": "The canonical example of SF driving climate policy imagination. Obama named it a favorite. Demonstrates how fiction can prototype policy."
+      },
+      {
+        "title": "Climate Imagination: Dispatches from Hopeful Futures",
+        "author": "ASU Center for Science and the Imagination",
+        "year": 2025,
+        "publisher": "MIT Press",
+        "note": "Fiction, essays, art from 17 countries. Direct model for collaborative anthologies."
+      },
+      {
+        "title": "Visions, Ventures, Escape Velocities",
+        "author": "ASU Center for Science and the Imagination",
+        "year": 2018,
+        "note": "Space futures collection. Writers, scientists, and social scientists on economics, technical questions, and social questions around space."
+      },
+      {
+        "title": "Science Fiction Prototyping",
+        "author": "Brian David Johnson",
+        "year": 2011,
+        "note": "Foundational text on using SF as an innovation tool. Methodology now used by SciFutures, Intel, and others."
+      },
+      {
+        "title": "The Clock of the Long Now",
+        "author": "Stewart Brand",
+        "year": 1999,
+        "note": "Founding manifesto for Long Now. A model for institutional ambition around long-term thinking."
+      }
+    ],
+    "anthologies": [
+      {
+        "title": "Seat 14C",
+        "org": "XPRIZE",
+        "year": 2017,
+        "note": "Atwood, Bacigalupi, Sterling, Howey. A flight that lands in 2037. Included a public writing contest component."
+      },
+      {
+        "title": "Current Futures",
+        "org": "XPRIZE",
+        "year": 2019,
+        "note": "18 writers + 18 artists, ocean futures. Paired writer/artist format worth studying."
+      },
+      {
+        "title": "Everything Change",
+        "org": "ASU CSI",
+        "year": "2016, 2018, 2020",
+        "note": "Climate fiction contest anthologies with Kim Stanley Robinson as judge."
+      }
+    ]
+  }
+}
