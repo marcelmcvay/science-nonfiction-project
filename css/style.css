@@ -256,6 +256,7 @@ p { line-height: 1.7; }
   max-width: 800px;
   margin-bottom: var(--u3);   /* 72px — generous gap before terminal */
 }
+.nowrap { white-space: nowrap; }
 /* ── TAPE LABEL on "Non" ────────────────────────────────── */
 .home-title em {
   font-style: normal;
