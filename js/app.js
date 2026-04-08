@@ -321,10 +321,23 @@ async function runTypewriter() {
 
 // ── INIT ──────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  // Mobile nav toggle
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+    });
+  }
+
   // Nav links
   document.querySelectorAll('[data-nav]').forEach(el => {
     el.addEventListener('click', e => {
       e.preventDefault();
+      // Close mobile menu on navigation
+      if (navLinks) navLinks.classList.remove('open');
+      if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
       navigate(el.dataset.nav);
     });
   });
