@@ -1,5 +1,22 @@
 /* Science Nonfiction Project — app.js */
 
+// ── GA4 HELPERS ──────────────────────────────────────────
+function trackEvent(eventName, params = {}) {
+  if (typeof gtag === 'function') {
+    gtag('event', eventName, params);
+  }
+}
+
+function getFormName(formType) {
+  const names = {
+    informed: 'Stay Informed',
+    cohort:   'Cohort Application',
+    sponsor:  'Sponsor / Partner',
+    hello:    'Say Hello'
+  };
+  return names[formType] || formType;
+}
+
 // ── ROUTING ──────────────────────────────────────────────
 const VIEWS = ['home', 'research', 'prospectus', 'join'];
 
@@ -11,6 +28,11 @@ function getHash() {
 function navigate(view) {
   if (!VIEWS.includes(view)) view = 'home';
   history.pushState(null, '', '#' + view);
+  trackEvent('page_view', {
+    page_title: view,
+    page_location: window.location.href,
+    page_path: '#' + view
+  });
   activateView(view);
 }
 
@@ -62,6 +84,7 @@ function setFilter(catId) {
   document.querySelectorAll('.filter-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.cat === catId);
   });
+  trackEvent('research_filter', { filter_category: catId });
   document.querySelectorAll('.org-card').forEach(card => {
     const show = catId === 'all' || card.dataset.cat === catId;
     card.classList.toggle('hidden', !show);
@@ -144,6 +167,13 @@ function renderCards(filter) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = org.url.replace('https://', '');
+        link.addEventListener('click', () => {
+          trackEvent('outbound_click', {
+            link_url: org.url,
+            link_text: org.shortname || org.name,
+            link_category: cat.id
+          });
+        });
         card.appendChild(link);
       }
 
@@ -219,6 +249,10 @@ function initJoinTabs() {
         t.classList.toggle('active', t.dataset.panel === target));
       document.querySelectorAll('.join-panel').forEach(p =>
         p.classList.toggle('active', p.id === 'panel-' + target));
+      trackEvent('join_tab_click', {
+        tab_id: target,
+        tab_name: getFormName(target)
+      });
     });
   });
 }
@@ -226,6 +260,19 @@ function initJoinTabs() {
 // ── FORMS ─────────────────────────────────────────────────
 function initForms() {
   document.querySelectorAll('form[data-form]').forEach(form => {
+    let formStarted = false;
+    form.querySelectorAll('input, textarea, select').forEach(field => {
+      field.addEventListener('focus', () => {
+        if (!formStarted) {
+          formStarted = true;
+          trackEvent('form_start', {
+            form_id: form.dataset.form,
+            form_name: getFormName(form.dataset.form)
+          });
+        }
+      });
+    });
+
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const btn = form.querySelector('.form-submit');
@@ -248,10 +295,19 @@ function initForms() {
           form.reset();
           btn.style.display = 'none';
           if (success) success.style.display = 'block';
+          trackEvent('form_submit', {
+            form_id: form.dataset.form,
+            form_name: getFormName(form.dataset.form)
+          });
         } else {
           console.error('Formspree error', res.status, json);
           btn.textContent = 'Try again';
           btn.disabled = false;
+          trackEvent('form_error', {
+            form_id: form.dataset.form,
+            form_name: getFormName(form.dataset.form),
+            error_status: res.status
+          });
         }
       } catch (err) {
         console.error('Form submit error', err);
@@ -364,4 +420,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Forms
   initForms();
+
+  // Outbound link tracking
+  document.querySelectorAll('a[target="_blank"]').forEach(a => {
+    a.addEventListener('click', () => {
+      trackEvent('outbound_click', {
+        link_url: a.href,
+        link_text: a.textContent.trim()
+      });
+    });
+  });
 });
