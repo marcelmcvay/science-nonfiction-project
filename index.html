@@ -58,22 +58,52 @@
 </head>
 <body>
 
-<!-- ── NAV ─────────────────────────────────────────────── -->
-<nav class="site-nav">
-  <a href="#home" class="nav-wordmark" data-nav="home">Science <span>Non</span>fiction Project</a>
-  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-    <span class="nav-toggle-bar"></span>
-    <span class="nav-toggle-bar"></span>
-    <span class="nav-toggle-bar"></span>
-  </button>
-  <ul class="nav-links">
-    <li><a href="#home"        data-view="home"        data-nav="home">Home</a></li>
-    <li><a href="#research"    data-view="research"    data-nav="research">Research</a></li>
-    <li><a href="#prospectus"  data-view="prospectus"  data-nav="prospectus">Prospectus</a></li>
-    <li><a href="#join"        data-view="join"        data-nav="join">Get Involved</a></li>
-  </ul>
-  <span class="nav-status">// working title — assembling founding cohort</span>
-</nav>
+<!-- ── BOTTOM NAV ────────────────────────────────────── -->
+<div class="bottom-nav" id="bottom-nav">
+
+  <!-- Drawer (slides up from status bar) -->
+  <div class="bnav-drawer" id="bnav-drawer" aria-hidden="true">
+    <div class="bnav-drawer-inner">
+      <div class="bnav-item" data-nav="home">
+        <span class="bnav-item-num">01</span>
+        <span class="bnav-item-title">Home</span>
+      </div>
+      <div class="bnav-item" data-nav="research">
+        <span class="bnav-item-num">02</span>
+        <span class="bnav-item-title">Research</span>
+      </div>
+      <div class="bnav-item" data-nav="prospectus">
+        <span class="bnav-item-num">03</span>
+        <span class="bnav-item-title">Prospectus</span>
+      </div>
+      <div class="bnav-item" data-nav="join">
+        <span class="bnav-item-num">04</span>
+        <span class="bnav-item-title">Get Involved</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status bar -->
+  <div class="bnav-bar">
+    <div class="bnav-bar-left">
+      <button class="bnav-toggle" id="bnav-toggle" aria-expanded="false" aria-controls="bnav-drawer">
+        <span class="bnav-view-label" id="bnav-view-label">// home</span>
+        <span class="bnav-toggle-icon" aria-hidden="true">
+          <span class="bnav-toggle-bar"></span>
+          <span class="bnav-toggle-bar"></span>
+          <span class="bnav-toggle-bar"></span>
+        </span>
+      </button>
+    </div>
+    <div class="bnav-bar-center" id="bnav-status">
+      <span class="bnav-status-text">// assembling founding cohort — writers, builders, bridge figures</span>
+    </div>
+    <div class="bnav-bar-right">
+      <a href="#join" class="bnav-cta" data-nav="join">Get Involved →</a>
+    </div>
+  </div>
+
+</div>
 
 <!-- ════════════════════════════════════════════════════════
      HOME VIEW

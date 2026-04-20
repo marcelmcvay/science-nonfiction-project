@@ -28,21 +28,19 @@ function getHash() {
 function navigate(view) {
   if (!VIEWS.includes(view)) view = 'home';
   history.pushState(null, '', '#' + view);
+  activateView(view);
+  updateNavState(view);
   trackEvent('page_view', {
     page_title: view,
     page_location: window.location.href,
     page_path: '#' + view
   });
-  activateView(view);
 }
 
 function activateView(view) {
   VIEWS.forEach(v => {
     const el = document.getElementById('view-' + v);
     if (el) el.classList.toggle('active', v === view);
-  });
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.classList.toggle('active', a.dataset.view === view);
   });
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -375,25 +373,74 @@ async function runTypewriter() {
   if (comment) comment.classList.add('visible');
 }
 
-// ── INIT ──────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  // Mobile nav toggle
-  const navToggle = document.querySelector('.nav-toggle');
-  const navLinks = document.querySelector('.nav-links');
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', open);
+// ── BOTTOM NAV ───────────────────────────────────────────
+function initNav() {
+  const drawer = document.getElementById('bnav-drawer');
+  const toggle = document.getElementById('bnav-toggle');
+  const viewLabel = document.getElementById('bnav-view-label');
+  const cta = document.querySelector('.bnav-cta');
+
+  // Toggle drawer
+  toggle.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    drawer.setAttribute('aria-hidden', !open);
+  });
+
+  // Close drawer on outside click
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.bottom-nav')) {
+      closeDrawer();
+    }
+  });
+
+  // Close drawer on scroll
+  window.addEventListener('scroll', () => closeDrawer(), { passive: true });
+
+  // Drawer item navigation
+  document.querySelectorAll('.bnav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      navigate(item.dataset.nav);
+      closeDrawer();
+    });
+  });
+
+  // CTA navigation
+  if (cta) {
+    cta.addEventListener('click', e => {
+      e.preventDefault();
+      navigate('join');
+      closeDrawer();
     });
   }
+}
 
-  // Nav links
-  document.querySelectorAll('[data-nav]').forEach(el => {
+function closeDrawer() {
+  const drawer = document.getElementById('bnav-drawer');
+  const toggle = document.getElementById('bnav-toggle');
+  if (!drawer) return;
+  drawer.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+  drawer.setAttribute('aria-hidden', 'true');
+}
+
+function updateNavState(view) {
+  // Update view label
+  const viewLabel = document.getElementById('bnav-view-label');
+  if (viewLabel) viewLabel.textContent = '// ' + view;
+
+  // Update active drawer item
+  document.querySelectorAll('.bnav-item').forEach(item => {
+    item.classList.toggle('active', item.dataset.nav === view);
+  });
+}
+
+// ── INIT ──────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Inline [data-nav] links (prospectus, research intro, etc.)
+  document.querySelectorAll('[data-nav]:not(.bnav-item):not(.bnav-cta)').forEach(el => {
     el.addEventListener('click', e => {
       e.preventDefault();
-      // Close mobile menu on navigation
-      if (navLinks) navLinks.classList.remove('open');
-      if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
       navigate(el.dataset.nav);
     });
   });
@@ -404,10 +451,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Back/forward
-  window.addEventListener('popstate', () => activateView(getHash()));
+  window.addEventListener('popstate', () => {
+    activateView(getHash());
+    updateNavState(getHash());
+  });
 
   // Initial route
   activateView(getHash());
+  updateNavState(getHash());
 
   // Start typewriter if landing on home
   if (getHash() === 'home') runTypewriter();
@@ -420,6 +471,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Forms
   initForms();
+
+  // Nav
+  initNav();
 
   // Outbound link tracking
   document.querySelectorAll('a[target="_blank"]').forEach(a => {
