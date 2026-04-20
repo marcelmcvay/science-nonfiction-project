@@ -111,6 +111,14 @@
           "description": "Conference panels on SF's role in space advocacy at the National Space Society's annual conference.",
           "merit": "The space advocacy community wants this conversation badly enough to give it a recurring track. The demand is real — the space just hasn't been built yet.",
           "gap": "A conference track, not an organization. It resets every year."
+        },
+        {
+          "name": "Aurelia Institute",
+          "location": "Cambridge, MA",
+          "description": "Space architecture R&D institute focused on habitat design, materials, and in-space manufacturing. TESSERAE project: self-assembling orbital habitat prototypes with active LEO deployment. Aurelia Academy: zero-gravity flight academy, courses, and professional community. Policy arm addresses governance and resource-sharing in the space commons.",
+          "merit": "Their framing is unusually close to ours — space as a culture, not just a career. They explicitly invite scientists, artists, teachers, and healthcare workers into their community. The Academy and community-building work suggests openness to SF-creative collaboration that most space tech orgs don't signal.",
+          "gap": "No current SF or narrative programming. A clean potential partner rather than a competitor.",
+          "url": "https://aureliainstitute.org"
         }
       ]
     }
